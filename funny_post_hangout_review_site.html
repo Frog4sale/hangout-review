@@ -1,0 +1,251 @@
+import React, { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { Camera, CheckCircle2, MessageSquareText, PartyPopper, Send, Sparkles, Star, ThumbsUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function PostHangoutReviewSite() {
+  const [answers, setAnswers] = useState({
+    hangAgain: "",
+    funny: "",
+    food: "",
+    trusted: "",
+  });
+  const [comment, setComment] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const score = useMemo(() => {
+    const yesCount = Object.values(answers).filter((answer) => answer === "yes").length;
+    return Math.round((yesCount / Object.keys(answers).length) * 100);
+  }, [answers]);
+
+  const setAnswer = (key, value) => {
+    setAnswers((current) => ({ ...current, [key]: value }));
+    setSubmitted(false);
+  };
+
+  const questions = [
+    {
+      key: "hangAgain",
+      question: "Would you hang out again, even after seeing my personality in HD?",
+    },
+    {
+      key: "funny",
+      question: "Did I successfully make you laugh at least once without legal pressure?",
+    },
+    {
+      key: "food",
+      question: "Were the food, drinks, snacks, or general vibes acceptable to your council?",
+    },
+    {
+      key: "trusted",
+      question: "Do you trust me to pick another plan without creating chaos?",
+    },
+  ];
+
+  const evidencePhotos = [
+    {
+      title: "Exhibit A",
+      caption: "Proof that we left the house and society survived.",
+      gradient: "from-fuchsia-300 via-rose-200 to-orange-200",
+    },
+    {
+      title: "Exhibit B",
+      caption: "A suspiciously wholesome moment. Investigation ongoing.",
+      gradient: "from-sky-300 via-cyan-200 to-emerald-200",
+    },
+    {
+      title: "Exhibit C",
+      caption: "The vibes were present. The vibes had witnesses.",
+      gradient: "from-violet-300 via-indigo-200 to-blue-200",
+    },
+  ];
+
+  const allAnswered = Object.values(answers).every(Boolean);
+
+  return (
+    <main className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-zinc-950 text-white">
+      <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-10 md:px-8 md:py-14">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+          className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/10 shadow-2xl backdrop-blur"
+        >
+          <div className="grid gap-6 p-6 md:grid-cols-[1.25fr_.75fr] md:p-10">
+            <div className="flex flex-col justify-center gap-5">
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-white/80">
+                <Sparkles className="h-4 w-4" />
+                Official Post-Hangout Review Portal
+              </div>
+
+              <div>
+                <h1 className="text-4xl font-black tracking-tight md:text-6xl">
+                  Please rate your recent hangout experience.
+                </h1>
+                <p className="mt-4 max-w-2xl text-base leading-7 text-white/75 md:text-lg">
+                  Your feedback helps determine whether I am allowed back into your schedule, your group chat, and/or society.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <a href="#survey">
+                  <Button className="rounded-2xl px-5 py-6 text-base font-bold">
+                    Begin Evaluation <ThumbsUp className="ml-2 h-5 w-5" />
+                  </Button>
+                </a>
+                <a href="#evidence">
+                  <Button variant="secondary" className="rounded-2xl px-5 py-6 text-base font-bold">
+                    Review Evidence <Camera className="ml-2 h-5 w-5" />
+                  </Button>
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-[1.5rem] border border-white/10 bg-black/25 p-5">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-semibold uppercase tracking-[.2em] text-white/55">Current vibe score</span>
+                <PartyPopper className="h-6 w-6 text-white/80" />
+              </div>
+              <div className="mt-8 flex items-end gap-2">
+                <span className="text-7xl font-black">{score}</span>
+                <span className="mb-3 text-2xl font-bold text-white/60">/100</span>
+              </div>
+              <div className="mt-5 h-4 overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  className="h-full rounded-full bg-white"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${score}%` }}
+                  transition={{ type: "spring", stiffness: 80, damping: 18 }}
+                />
+              </div>
+              <p className="mt-5 text-sm leading-6 text-white/65">
+                Warning: this scoring system was developed by me and therefore cannot be trusted in court.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        <section id="evidence" className="grid gap-4 md:grid-cols-3">
+          {evidencePhotos.map((photo, index) => (
+            <motion.div
+              key={photo.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.08 }}
+            >
+              <Card className="overflow-hidden rounded-[1.75rem] border-white/10 bg-white/10 text-white shadow-xl backdrop-blur">
+                <div className={`flex h-56 items-center justify-center bg-gradient-to-br ${photo.gradient}`}>
+                  <div className="rounded-3xl bg-black/20 px-6 py-4 text-center backdrop-blur-sm">
+                    <Camera className="mx-auto mb-2 h-9 w-9" />
+                    <p className="text-lg font-black">Replace with photo</p>
+                  </div>
+                </div>
+                <CardContent className="p-5">
+                  <h2 className="text-2xl font-black">{photo.title}</h2>
+                  <p className="mt-2 text-sm leading-6 text-white/70">{photo.caption}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </section>
+
+        <section id="survey" className="grid gap-6 lg:grid-cols-[1fr_.8fr]">
+          <Card className="rounded-[2rem] border-white/10 bg-white/10 text-white shadow-2xl backdrop-blur">
+            <CardContent className="p-6 md:p-8">
+              <div className="mb-6 flex items-center gap-3">
+                <div className="rounded-2xl bg-white/10 p-3">
+                  <CheckCircle2 className="h-7 w-7" />
+                </div>
+                <div>
+                  <h2 className="text-3xl font-black">Mandatory survey</h2>
+                  <p className="text-sm text-white/60">Please answer honestly, unless the answer is no.</p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {questions.map((item) => (
+                  <div key={item.key} className="rounded-3xl border border-white/10 bg-black/20 p-4">
+                    <p className="mb-4 text-base font-bold leading-6">{item.question}</p>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Button
+                        variant={answers[item.key] === "yes" ? "default" : "secondary"}
+                        className="rounded-2xl py-6 font-black"
+                        onClick={() => setAnswer(item.key, "yes")}
+                      >
+                        Yes
+                      </Button>
+                      <Button
+                        variant={answers[item.key] === "no" ? "default" : "secondary"}
+                        className="rounded-2xl py-6 font-black"
+                        onClick={() => setAnswer(item.key, "no")}
+                      >
+                        No, but explain yourself
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-[2rem] border-white/10 bg-white/10 text-white shadow-2xl backdrop-blur">
+            <CardContent className="flex h-full flex-col p-6 md:p-8">
+              <div className="mb-6 flex items-center gap-3">
+                <div className="rounded-2xl bg-white/10 p-3">
+                  <MessageSquareText className="h-7 w-7" />
+                </div>
+                <div>
+                  <h2 className="text-3xl font-black">Comments section</h2>
+                  <p className="text-sm text-white/60">Be kind. My legal team is imaginary.</p>
+                </div>
+              </div>
+
+              <textarea
+                value={comment}
+                onChange={(event) => {
+                  setComment(event.target.value);
+                  setSubmitted(false);
+                }}
+                placeholder="Example: 10/10 would witness your questionable decisions again."
+                className="min-h-[220px] flex-1 resize-none rounded-3xl border border-white/10 bg-black/25 p-5 text-base leading-7 text-white outline-none placeholder:text-white/35 focus:border-white/40"
+              />
+
+              <Button
+                disabled={!allAnswered}
+                onClick={() => setSubmitted(true)}
+                className="mt-4 rounded-2xl py-6 text-base font-black disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Submit Official Review <Send className="ml-2 h-5 w-5" />
+              </Button>
+
+              {submitted && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="mt-5 rounded-3xl border border-white/10 bg-black/25 p-5"
+                >
+                  <div className="mb-3 flex items-center gap-2 text-lg font-black">
+                    <Star className="h-5 w-5" />
+                    Review submitted to the Department of Vibes
+                  </div>
+                  <p className="text-sm leading-6 text-white/70">
+                    Final score: <span className="font-black text-white">{score}/100</span>. Your feedback has been stored in my heart, my ego, and absolutely nowhere else unless we connect this to a real form.
+                  </p>
+                  {comment && (
+                    <p className="mt-3 rounded-2xl bg-white/10 p-4 text-sm italic text-white/80">“{comment}”</p>
+                  )}
+                </motion.div>
+              )}
+            </CardContent>
+          </Card>
+        </section>
+
+        <footer className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5 text-center text-sm leading-6 text-white/55">
+          This website is satire, unless you gave it a good rating, in which case it is legally binding.
+        </footer>
+      </section>
+    </main>
+  );
+}
